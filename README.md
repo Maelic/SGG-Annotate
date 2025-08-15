@@ -1,25 +1,24 @@
 # SGG-Annotate - Scene Graph Annotation tool (COCO format)
 
-A modern annotation tool for adding relationship annotations to existing COCO format bounding box annotations.
+A modern annotation tool for annotating visual relationships in COCO format.
+
+![Screenshot of SGG-Annotate](demo.png)
 
 ## 🚀 Quick Start
 
 ### Option 1: PyQt6 Version (Recommended - Modern UI)
 ```bash
 # Install dependencies
-pip install -r requirements_pyqt.txt
+pip install -r requirements.txt
 
 # Run
-python main_coco_pyqt.py
+python main_coco_pyqt.py --output name_of_output_file.json
 ```
 
 ### Option 2: Tkinter Version (Fallback - Classic UI)
 ```bash
-# Install dependencies
-pip install -r requirements.txt
-
 # Run tkinter version
-python main_coco.py
+python main_coco.py --output name_of_output_file.json
 ```
 
 ## ✨ Features
@@ -52,15 +51,15 @@ python main_coco.py
 
 ### Install PyQt6 Version (Recommended)
 ```bash
-pip install -r requirements_pyqt.txt
-```
-
-### Install Tkinter Version (Fallback)
-```bash
 pip install -r requirements.txt
 ```
 
 ## 🎯 Usage
+
+### 0. (Optional) Annotate Bounding Boxes
+
+- It is recommended to annotate the bounding boxes with an external tool such as [https://roboflow.com/](https://roboflow.com/). Roboflow is more practical for bounding box annotations and will save time with big datasets. You can also annotate bounding boxes with SGG-Annotate but it will be less efficient.
+- Once you have created your dataset, export bounding box annotations in COCO format (json file).
 
 ### 1. Load COCO Data
 - Click "Load COCO JSON" and select your COCO annotations file
@@ -114,11 +113,7 @@ Enhanced COCO JSON with `rel_annotations` and `rel_categories` fields:
 }
 ```
 
-### JSON Format
-Standalone relationships file with metadata.
-
-### TXT Format
-Human-readable relationships grouped by image.
+This format of annotations can be use with the [SGG-Benchmark](https://github.com/Maelic/SGG-Benchmark) codebase to train SOTA SGG models.
 
 ## 🏗️ Architecture
 
@@ -130,12 +125,6 @@ from pyqt6_ui.components import ModernButton, ModernLabel
 from pyqt6_ui.canvas import ImageCanvas
 from pyqt6_ui.dialogs import PredicateSelectionDialog
 ```
-
-### Benefits
-- **Maintainability**: Separated concerns in dedicated modules
-- **Reusability**: Components can be used independently
-- **Testing**: Easier unit testing of individual components
-- **Development**: Multiple developers can work on different modules
 
 ## 🐛 Troubleshooting
 
